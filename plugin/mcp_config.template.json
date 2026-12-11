@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "codex-computer-use": {
+      "command": "<AUTO_DETECTED_NODE_EXE>",
+      "args": [
+        "<USERPROFILE>\\.gemini\\config\\plugins\\codex-computer-use\\server\\mcp-server.mjs"
+      ],
+      "env": {
+        "CODEX_HOME": "<USERPROFILE>\\.codex",
+        "CODEX_CLI_PATH": "<AUTO_DETECTED_CODEX_EXE>"
+      }
+    }
+  }
+}

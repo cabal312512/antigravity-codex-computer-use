@@ -1,0 +1,9 @@
+# Local generated files & preview banners (never commit)
+*.png
+preview-banner*
+preview/
+.DS_Store
+Thumbs.db
+*.log
+node_modules/
+mcp_config.json
