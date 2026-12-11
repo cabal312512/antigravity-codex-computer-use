@@ -1,4 +1,4 @@
-# Codex Computer Use Plugin for Antigravity (v1.2.0)
+# Codex Computer Use Plugin for Antigravity (v1.2.1)
 
 Hybrid Windows Computer Use MCP plugin bridging your locally installed OpenAI Codex `@oai/sky` runtime with Windows UI Automation (`UIAutomationClient`).
 

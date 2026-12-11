@@ -20,7 +20,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const SERVER_NAME = "codex-computer-use";
-const SERVER_VERSION = "1.2.0";
+const SERVER_VERSION = "1.2.1";
 const DEFAULT_PROTOCOL_VERSION = "2024-11-05";
 
 function resolveCodexPaths() {
@@ -105,10 +105,20 @@ function resolveCodexPaths() {
     );
   }
 
+  const desktopCreatePath = path.join(
+    skySrcDir,
+    "targets",
+    "windows_desktop",
+    "create_client.js",
+  );
+
   return {
     internalClientUrl: pathToFileURL(
       path.join(skySrcDir, "targets", "windows", "internal", "computer_use_client.js"),
     ).href,
+    desktopCreateClientUrl: fs.existsSync(desktopCreatePath)
+      ? pathToFileURL(desktopCreatePath).href
+      : null,
     uiaHelperScript: path.join(__dirname, "uia-helper.ps1"),
   };
 }
@@ -267,10 +277,23 @@ async function loadWindowsClientClass() {
 
 async function getDesktopClient() {
   if (desktopClient) return desktopClient;
+  // @oai/sky >= 0.8.x exposes targets/windows_desktop/create_client.js
+  if (resolvedPaths.desktopCreateClientUrl) {
+    const mod = await import(resolvedPaths.desktopCreateClientUrl);
+    desktopClient = mod.create_client({});
+    hasCapturedDesktopScreenshot = false;
+    return desktopClient;
+  }
+  // @oai/sky 0.7.x exposes WindowsComputerUseClient.createDesktopClient
   const Cls = await loadWindowsClientClass();
-  desktopClient = Cls.createDesktopClient({});
-  hasCapturedDesktopScreenshot = false;
-  return desktopClient;
+  if (typeof Cls.createDesktopClient === "function") {
+    desktopClient = Cls.createDesktopClient({});
+    hasCapturedDesktopScreenshot = false;
+    return desktopClient;
+  }
+  throw new Error(
+    "Unsupported @oai/sky version: neither targets/windows_desktop/create_client.js nor WindowsComputerUseClient.createDesktopClient was found.",
+  );
 }
 
 async function closeDesktopClient() {

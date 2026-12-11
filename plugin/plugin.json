@@ -1,7 +1,7 @@
 {
   "name": "codex-computer-use",
   "displayName": "Codex Computer Use",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Windows Computer Use MCP plugin for Antigravity powered by your local OpenAI Codex @oai/sky runtime + Windows UI Automation (zero-screenshot accessibility tree, element_index, occluded window capture, window-relative coordinates, and full desktop mouse/keyboard control).",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
